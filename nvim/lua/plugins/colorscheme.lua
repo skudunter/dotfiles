@@ -1,0 +1,102 @@
+return {
+  -- Themes
+  -- { "olimorris/onedarkpro.nvim" },
+  -- { "Everblush/nvim", name = "everblush" },
+  -- { "kepano/flexoki-neovim" },
+  -- { "dasupradyumna/midnight.nvim" },
+	-- { "nyoom-engineering/oxocarbon.nvim", lazy = true},
+  {
+    "gmr458/vscode_modern_theme.nvim",
+    lazy = false,
+    priority = 1000, -- load first
+    config = function()
+      vim.cmd.colorscheme "vscode_modern"
+    end
+  },
+	{
+		'nvimdev/dashboard-nvim',
+		event = 'VimEnter',
+		config = function()
+			local dashboard = require("dashboard")
+
+			local time = os.date("%H:%M")
+			local v = vim.version()
+			local version = " v" .. v.major .. "." .. v.minor .. "." .. v.patch
+			dashboard.setup({
+				theme = "doom",
+				hide = {
+					statusline = true,
+					tabline = true,
+					winbar = true,
+				},
+				config = {
+					header = {
+						"                                                                       ",
+						"                                                                       ",
+						"                                                                       ",
+						"                                                                       ",
+						"                                                                       ",
+						"                                                                       ",
+						"  ██████   █████                   █████   █████  ███                  ",
+						" ░░██████ ░░███                   ░░███   ░░███  ░░░                   ",
+						"  ░███░███ ░███   ██████   ██████  ░███    ░███  ████  █████████████   ",
+						"  ░███░░███░███  ███░░███ ███░░███ ░███    ░███ ░░███ ░░███░░███░░███  ",
+						"  ░███ ░░██████ ░███████ ░███ ░███ ░░███   ███   ░███  ░███ ░███ ░███  ",
+						"  ░███  ░░█████ ░███░░░  ░███ ░███  ░░░█████░    ░███  ░███ ░███ ░███  ",
+						"  █████  ░░█████░░██████ ░░██████     ░░███      █████ █████░███ █████ ",
+						" ░░░░░    ░░░░░  ░░░░░░   ░░░░░░       ░░░      ░░░░░ ░░░░░ ░░░ ░░░░░  ",
+						"                                                                       ",
+						"                                                                       ",
+						"                                                                       ",
+						"                                                                       ",
+						"                                                                       ",
+						"                                                                       ",
+					},
+					center = {
+						{
+							icon = " ",
+							icon_hl = "GitSignsAdd",
+							desc = "New File",
+							desc_hl = "Text",
+							key = "e",
+							key_hl = "GitSignsAdd",
+							action = "enew",
+						},
+						{
+							icon = "󰮗 ",
+							icon_hl = "GitSignsAdd",
+							desc = "Find File",
+							desc_hl = "Text",
+							key = "f",
+							key_hl = "GitSignsAdd",
+							action = "Telescope find_files",
+						},
+						{
+							icon = " ",
+							icon_hl = "GitSignsAdd",
+							desc = "Find Text",
+							desc_hl = "Text",
+							key = "t",
+							key_hl = "GitSignsAdd",
+							action = "Telescope live_grep",
+						},
+						{
+							icon = "󰗼 ",
+							icon_hl = "GitSignsAdd",
+							desc = "Quit",
+							desc_hl = "Text",
+							key = "q",
+							key_hl = "GitSignsAdd",
+							action = "qa",
+						},
+					},
+					footer = {
+						" " .. time .. " ",
+						version,
+					},
+				},
+			})
+		end,
+		dependencies = { {'nvim-tree/nvim-web-devicons'} }
+	},
+}
